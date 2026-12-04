@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0-dev.1
+
+- Dev channel for the **0.9.0** line, tracking the bridge `:dev` image. Same as stable **0.9.0** — availability overhaul, live audio, instant battery live view, HomeBase 3 recordings, Full-HD NVR — plus the new `transcode_h264` / `transcode_width` and `local_event_refresh` options. Pair with **integration 0.8.0**. Run one bridge per eufy account (stable or dev, not both).
+
 ## 0.7.0-dev.1
 
 - Rebuild from the current bridge `:dev`: **bridge 0.6.0 on the newest eufy-sdk beta (`0.5.0-beta.x`)**,

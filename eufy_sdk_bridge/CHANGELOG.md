@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.0
+
+- Built on **bridge 0.8.0** (eufy-sdk **0.6.0**). Highlights:
+  - **Availability is honest now** — a camera the bridge has recently heard from stays available even without a live P2P session, so push-only cameras and quiet battery cams no longer flap *unavailable*.
+  - **Live audio** for camera streams (served to go2rtc), with instant start so a waking camera doesn't lose the first seconds.
+  - **Instant live view for battery cameras**, and settings written mid-stream are no longer undone a few seconds later.
+  - **HomeBase 3 recordings**: list and download stored clips; H.265 clips mux correctly.
+  - **Full-HD NVR** output; known H.265 cameras skip the slow format probe.
+- New options:
+  - **`transcode_h264`** / **`transcode_width`** — convert listed H.265 cameras to H.264 for players that can't do H.265 (a Raspberry Pi's Chromium, Chrome over WebRTC). Costs a CPU encode while someone watches.
+  - **`local_event_refresh`** — turn OFF the HomeBase/local-storage "Last event" refresh for a camera with no readable local storage (e.g. a standalone mains Floodlight), which otherwise hammers it with P2P reads per detection.
+
 ## 0.8.2
 
 - Built on **bridge 0.7.2**. Headline fix:

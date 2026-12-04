@@ -24,6 +24,11 @@ export RTSP_IDLE_OFF_MS="$(jq -r '.rtsp_idle_off_ms // 300000' "$OPTS")"
 # Optional: battery stream budget. Unset keeps the SDK default, so only pass it when the user sets one.
 budget_ms="$(jq -r '.stream_battery_budget_ms // empty' "$OPTS")"
 [ -n "$budget_ms" ] && export STREAM_BATTERY_BUDGET_MS="$budget_ms"
+# Optional: cameras to convert to H.264, and the width to scale them to. Unset keeps every camera copied.
+transcode="$(jq -r '.transcode_h264 // empty' "$OPTS")"
+[ -n "$transcode" ] && export TRANSCODE_H264="$transcode"
+transcode_width="$(jq -r '.transcode_width // empty' "$OPTS")"
+[ -n "$transcode_width" ] && export TRANSCODE_WIDTH="$transcode_width"
 # Optional: failed-open backoff, snapshot mode and clip settle time. Unset keeps the bridge defaults.
 backoff_ms="$(jq -r '.stream_fail_backoff_ms // empty' "$OPTS")"
 [ -n "$backoff_ms" ] && export STREAM_FAIL_BACKOFF_MS="$backoff_ms"
@@ -42,6 +47,7 @@ clip_ms="$(jq -r '.clip_settle_ms // empty' "$OPTS")"
 [ "$(jq -r '.debug_p2p // false' "$OPTS")" = "true" ] && export BRIDGE_DEBUG_P2P=1
 # Bundled go2rtc is on by default; only pass the override when the user turns it off.
 [ "$(jq -r '.go2rtc_enable // true' "$OPTS")" = "false" ] && export GO2RTC_ENABLE=0
+[ "$(jq -r '.local_event_refresh // true' "$OPTS")" = "false" ] && export EUFY_LOCAL_EVENT_REFRESH=0
 
 # Optional Anker Solix (a SEPARATE Anker account from eufy). Empty email/password ⇒ Solix stays off
 # (the bridge enables it only when BOTH are set). Empty country ⇒ the bridge falls back to EUFY_COUNTRY.
