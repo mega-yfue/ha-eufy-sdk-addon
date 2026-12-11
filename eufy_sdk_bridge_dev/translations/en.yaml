@@ -11,6 +11,9 @@ configuration:
   transcode_h264:
     name: Convert to H.264 (optional)
     description: Serials of cameras to convert to H.264, comma-separated. For H.265 cameras such as the SoloCam S340, which do not play in browsers. Costs CPU while watched.
+  no_audio:
+    name: Video only (optional)
+    description: Serials of cameras served without sound, comma-separated. For a camera whose audio the bridge cannot serve (aac-eld, g711a, microphone off), whose live view otherwise fails to open in Home Assistant.
   transcode_width:
     name: Converted width (optional)
     description: Width a converted camera is scaled to. Empty keeps 1280; 0 keeps the camera's own size.

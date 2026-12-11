@@ -29,6 +29,9 @@ transcode="$(jq -r '.transcode_h264 // empty' "$OPTS")"
 [ -n "$transcode" ] && export TRANSCODE_H264="$transcode"
 transcode_width="$(jq -r '.transcode_width // empty' "$OPTS")"
 [ -n "$transcode_width" ] && export TRANSCODE_WIDTH="$transcode_width"
+# Optional: cameras served as video only (no audio source in go2rtc). Unset keeps audio for every camera.
+no_audio="$(jq -r '.no_audio // empty' "$OPTS")"
+[ -n "$no_audio" ] && export NO_AUDIO="$no_audio"
 # Optional: failed-open backoff, snapshot mode and clip settle time. Unset keeps the bridge defaults.
 backoff_ms="$(jq -r '.stream_fail_backoff_ms // empty' "$OPTS")"
 [ -n "$backoff_ms" ] && export STREAM_FAIL_BACKOFF_MS="$backoff_ms"
