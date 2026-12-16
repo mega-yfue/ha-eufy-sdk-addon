@@ -76,6 +76,13 @@ jobs:
         with:
           persist-credentials: false
 
+      # The runner's Docker comes logged in to Docker Hub with GitHub's own account, and Docker Hub has
+      # refused that login ("incorrect username or password", then "too many failed login attempts"),
+      # which fails every Docker Hub pull: buildx's moby/buildkit engine, the linter's base image. Our
+      # images are on GHCR; Docker Hub only serves those tools, and anonymous pulls of them work.
+      - name: Pull from Docker Hub anonymously
+        run: docker logout || true
+
       - name: Build image
         uses: home-assistant/builder/actions/build-image@2026.09.0
         with:
