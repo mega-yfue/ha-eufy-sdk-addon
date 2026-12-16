@@ -114,6 +114,10 @@ jobs:
       id-token: write
       packages: write
     steps:
+      # Sets up buildx too, so it pulls moby/buildkit from Docker Hub: same reason as in the build job.
+      - name: Pull from Docker Hub anonymously
+        run: docker logout || true
+
       - name: Publish multi-arch manifest
         uses: home-assistant/builder/actions/publish-multi-arch-manifest@2026.09.0
         with:
