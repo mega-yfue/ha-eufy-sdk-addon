@@ -37,13 +37,6 @@ jobs:
       - name: ⤵️ Check out code from GitHub
         uses: actions/checkout@v7.0.1
 
-      # The runner's Docker comes logged in to Docker Hub with GitHub's own account, and Docker Hub has
-      # refused that login ("incorrect username or password", then "too many failed login attempts"),
-      # which fails every Docker Hub pull: buildx's moby/buildkit engine, the linter's base image. Our
-      # images are on GHCR; Docker Hub only serves those tools, and anonymous pulls of them work.
-      - name: Pull from Docker Hub anonymously
-        run: docker logout || true
-
       - name: 🚀 Run Home Assistant App Lint
         uses: frenck/action-addon-linter@v2.21
         with:
