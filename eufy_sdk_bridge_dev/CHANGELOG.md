@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.9.0-dev.2
+
+- Rebuild from the current bridge `:dev`. What's new since 0.9.0-dev.1:
+  - **HomeBase 3 storage as sensors.** Internal storage and drive size, used and free are reported as station
+    properties (ha-eufy-sdk-bridge#238). Pair it with the integration's `dev` to see them in GB/GiB with
+    long-term statistics.
+  - **No more crash loop at startup.** A stray resend of the history read could hit the next read and stop the
+    bridge, which on some HomeBase 3 setups happened on most starts. `local_event_refresh: false` now works too
+    (ha-eufy-sdk-bridge#266).
+  - **Login steps are logged.** Each captcha and 2FA answer now logs what eufy made of it: accepted, a new
+    captcha, a code sent, or eufy's refusal with its reason and how long to wait. The answer itself is never
+    logged (ha-eufy-sdk-bridge#267).
+  - **C220 lock activity** from eufy's MQTT notifications, for the integration's Lock event.
+  - **`no_audio` option.** Cameras listed by serial are served as video only, for a camera whose sound the
+    bridge cannot serve, which otherwise delays every live view by about 5 s.
+  - A status page at the add-on's Web UI instead of a 404, RoboVac job actions, per-optic `restreamAudio`,
+    a doorbell's `/clip` file path fix, HomeBase 3 drive downloads, and go2rtc registry reconciliation.
+- Run one bridge per eufy account: stable or dev, not both.
+
 ## 0.9.0-dev.1
 
 - Dev channel for the **0.9.0** line, tracking the bridge `:dev` image. Same as stable **0.9.0** — availability overhaul, live audio, instant battery live view, HomeBase 3 recordings, Full-HD NVR — plus the new `transcode_h264` / `transcode_width` and `local_event_refresh` options. Pair with **integration 0.8.0**. Run one bridge per eufy account (stable or dev, not both).
