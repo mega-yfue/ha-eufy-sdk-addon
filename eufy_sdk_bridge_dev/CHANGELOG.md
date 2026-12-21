@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.9.0-dev.3
+
+- Rebuild from the current bridge `:dev` (eufy-sdk `0.7.0-beta.49`, go2rtc 1.11.0). What's new since 0.9.0-dev.2:
+  - **Recordings keep their real length.** Clips recorded through the restream (`camera.record`) came out about
+    5.6× too long, because the bundled go2rtc stamped the audio in the wrong clock. go2rtc 1.11.0 fixes it
+    (ha-eufy-sdk-bridge#276).
+  - **Live view on eufyCam 2C units reporting a variant model** (`T8113-Z`, `T8113-V`) works again
+    (ha-eufy-sdk-bridge#281).
+  - **HomeBase S1 Pro (T9000):** the `486` busy answer after leaving a camera is gone, and the station's
+    refresh read goes over its RTC route instead of logging a P2P timeout (ha-eufy-sdk-bridge#258).
+  - **"Last event" updates sooner** on HomeBase local storage: the new picture is checked for every 2 s
+    after a detection.
+  - **Talkback:** offered wherever the eufy app shows a talk button, and in stereo on the Wired Doorbell 2K
+    (T8200/T8201); a go2rtc backchannel for two-way audio.
+  - **Pan/tilt calibration** for every pan/tilt camera the app can calibrate, and motion tracking where the
+    product names it. Pair with the integration's `dev` for the Calibrate button.
+  - **Live streams of mains cameras run unbounded** the way the app decides mains or battery, including a
+    wired Video Doorbell E340.
+  - **HomeBase 3:** storage health and the drive's status and type; guard mode set per device again.
+  - **Locks:** keypad passcodes on the Smart Lock C33/C30 and FamiLock S3, deleting a keypad user, and lock
+    state and battery from the lock's own status notifications. The Video Smart Lock S330 (T8530) is
+    typed as a doorbell, so its button press reaches the doorbell entity.
+  - **RoboVac:** battery and consumable hours read on startup (Omni S1/S2 Pro/E35,
+    ha-eufy-sdk#76), the dirty-water basin and filter tray, and start/pause/resume/dock on Tuya robots.
+- Known: until the SDK answers each camera's power tier itself, the bridge reports a camera that also has a
+  battery as battery-powered, mains or not: the Floodlight Cam 2 Pro (T8423) and a wired Video Doorbell E340.
+  Their idle streams close like a battery camera's, and Home Assistant doesn't offer recording on them.
+- Run one bridge per eufy account: stable or dev, not both.
+
 ## 0.9.0-dev.2
 
 - Rebuild from the current bridge `:dev`. What's new since 0.9.0-dev.1:
