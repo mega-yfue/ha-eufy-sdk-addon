@@ -81,24 +81,20 @@ register_discovery() {
   addon_host="$(printf '%s' "$addon_info" | jq -r '.data.hostname // "eufy-sdk-bridge"')"
   gateway="$(printf '%s' "$network_info" | jq -r '.data.docker.gateway // empty')"
 
-  port_value() {
-    key="$1"
-    internal="$2"
-    mapped="$(printf '%s' "$addon_info" | jq -r --arg key "$key" '.data.network[$key] // empty')"
-    if [ -n "$mapped" ] && [ -n "$gateway" ]; then
-      printf '%s\n' "$mapped"
-    else
-      printf '%s\n' "$internal"
-    fi
-  }
+  mapped_bridge="$(printf '%s' "$addon_info" | jq -r '.data.network["3000/tcp"] // empty')"
+  mapped_rtsp="$(printf '%s' "$addon_info" | jq -r '.data.network["8554/tcp"] // empty')"
 
-  if [ -n "$gateway" ]; then
+  # The gateway reaches the add-on only through its published host ports, so it is announced only when
+  # both are published; otherwise the add-on's hostname with the internal ports.
+  if [ -n "$gateway" ] && [ -n "$mapped_bridge" ] && [ -n "$mapped_rtsp" ]; then
     bridge_host="$gateway"
+    bridge_port="$mapped_bridge"
+    rtsp_port="$mapped_rtsp"
   else
     bridge_host="$addon_host"
+    bridge_port=3000
+    rtsp_port=8554
   fi
-  bridge_port="$(port_value "3000/tcp" 3000)"
-  rtsp_port="$(port_value "8554/tcp" 8554)"
 
   discovery_payload="$(
     jq -cn \
