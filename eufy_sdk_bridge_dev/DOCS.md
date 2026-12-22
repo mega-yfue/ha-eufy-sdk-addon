@@ -73,6 +73,7 @@ Your main account stays free for the eufy app on your phone.
 | `event_log` | `true` | Log one line per push/semantic event (what it is, clients reached, image fetches) |
 | `debug` | `false` | Verbose bridge logging (WS commands, control timing, P2P connect/close) |
 | `debug_p2p` | `false` | Additionally route the raw per-frame P2P transport logs (very noisy) |
+| `vault_password` | *(empty)* | The **Local Advanced Encryption** (vault) password from the eufy app. Only needed when a HomeBase camera's "Last event" image comes back v8-encrypted (log: `starts "v8_eufysecurity:"`); the bridge then decodes it with your account's vault key. Empty leaves those images undecoded. Never logged |
 | `solix_email` | — | Anker **Solix** account email (a **separate** account from eufy). Fill this **and** `solix_password` to add the Solarbank / smart-meter entities; leave empty to keep Solix off |
 | `solix_password` | — | Solix account password |
 | `solix_country` | — | Two-letter Solix account country (e.g. `GB`, `DE`); empty reuses `country` |

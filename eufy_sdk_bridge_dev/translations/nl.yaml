@@ -8,6 +8,9 @@ configuration:
   country:
     name: Country code
     description: Tweeletterige landcode van het account (bijv. NL, GB, US) waarmee de juiste eufy-regio wordt geselecteerd.
+  vault_password:
+    name: Vault password (optional)
+    description: Het wachtwoord voor Local Advanced Encryption uit de eufy-app. Alleen nodig als de "Last event"-afbeelding van een HomeBase-camera met v8 is versleuteld. Opgeslagen door de Supervisor, wordt alleen verzonden naar de bridge.
   solix_email:
     name: Solix email (optional)
     description: E-mailadres van het Anker Solix-account. Vul zowel dit e-mailadres als het Solix-wachtwoord in om de Solarbank-/slimme-meter-entiteiten toe te voegen. Laat dit veld leeg als je Solix niet wilt gebruiken. Dit is een apart account van eufy.
