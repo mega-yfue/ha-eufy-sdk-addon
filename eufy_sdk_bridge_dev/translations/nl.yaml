@@ -8,6 +8,9 @@ configuration:
   country:
     name: Country code
     description: Tweeletterige landcode van het account (bijv. NL, GB, US) waarmee de juiste eufy-regio wordt geselecteerd.
+  motion_history_poll_ms:
+    name: T8910-bewegingsgeschiedenis ophalen (optioneel)
+    description: Interval in milliseconden voor het ophalen van de bewegingsgeschiedenis van HomeBase 3. Laat leeg om dit uit te schakelen. Minimaal 30000; begin met 60000 om de belasting van de gedeelde database te beperken.
   solix_email:
     name: Solix email (optional)
     description: E-mailadres van het Anker Solix-account. Vul zowel dit e-mailadres als het Solix-wachtwoord in om de Solarbank-/slimme-meter-entiteiten toe te voegen. Laat dit veld leeg als je Solix niet wilt gebruiken. Dit is een apart account van eufy.
