@@ -1,4 +1,7 @@
 configuration:
+  nvr_person_history:
+    name: Persoonsgeschiedenis van de NVR
+    description: Geef bridgeclients toegang tot persoonsdetecties en herkende namen in opnamen van een T8N00. Schakel dit alleen in op een vertrouwd netwerk.
   email:
     name: eufy email
     description: Het emailadres van het eufy account waarmee de bridge inlogt.
