@@ -11,7 +11,7 @@
 - New options (from the dev channel):
   - **`no_audio`** — cameras served as video only, for a camera whose sound the bridge can't serve, whose live view otherwise fails to open in Home Assistant.
   - **`vault_password`** — the eufy app's Local Advanced Encryption password, to decode a HomeBase camera's v8-encrypted "Last event" image.
-- **Changed with eufy-sdk 0.7.0:** the NVR's Full-HD output choice and separate per-lens views are gone (the SDK follows the eufy app, which has neither), so each camera offers one live view.
+- **Changed with eufy-sdk 0.7.0:** the NVR's Full-HD output choice is gone (the SDK follows the eufy app, which has none). Per-lens views stay, now taken from the lenses each product's description lists.
 - Pair with **integration 0.9.0**.
 
 ## 0.9.0
