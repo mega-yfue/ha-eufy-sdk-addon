@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.10.0
+
+- Built on **bridge 0.9.0** (eufy-sdk **0.7.0**). Highlights:
+  - **eufy-sdk 0.7.0:** RTC devices (NVR S4, standalone doorbells such as the T8223) go through the same native client the eufy app uses, and settings are written and read the way each product's own settings bundle does. That brings the lock fixes (C30, T85P0, the T8510 through a T8021 bridge), the floodlight switch on the T8422 and the wall light T81A0, and camera power sent without waiting for an answer the camera never gives.
+  - **Battery camera live view:** the "waking up" picture is only sent in a codec the camera is known to use, so H.265 cameras such as the eufyCam 3 (T8170) no longer stall on it (#93).
+  - **Recordings keep their real length:** go2rtc 1.11.0 stamps restreamed AAC audio in the right clock (#82).
+  - **"Last event" updates sooner** on HomeBase local storage, and a station that never answers the history read no longer holds it up.
+  - **Talkback** with a go2rtc backchannel; **pan/tilt calibration**; **restart** for a standalone camera; RoboVac job actions; HomeBase 3 storage health.
+- New options (from the dev channel):
+  - **`no_audio`** — cameras served as video only, for a camera whose sound the bridge can't serve, whose live view otherwise fails to open in Home Assistant.
+  - **`vault_password`** — the eufy app's Local Advanced Encryption password, to decode a HomeBase camera's v8-encrypted "Last event" image.
+- **Changed with eufy-sdk 0.7.0:** the NVR's Full-HD output choice and separate per-lens views are gone (the SDK follows the eufy app, which has neither), so each camera offers one live view.
+- Pair with **integration 0.9.0**.
+
 ## 0.9.0
 
 - Built on **bridge 0.8.0** (eufy-sdk **0.6.0**). Highlights:

@@ -29,6 +29,9 @@ transcode="$(jq -r '.transcode_h264 // empty' "$OPTS")"
 [ -n "$transcode" ] && export TRANSCODE_H264="$transcode"
 transcode_width="$(jq -r '.transcode_width // empty' "$OPTS")"
 [ -n "$transcode_width" ] && export TRANSCODE_WIDTH="$transcode_width"
+# Optional: cameras served as video only (no audio source in go2rtc). Unset keeps audio for every camera.
+no_audio="$(jq -r '.no_audio // empty' "$OPTS")"
+[ -n "$no_audio" ] && export NO_AUDIO="$no_audio"
 # Optional: failed-open backoff, snapshot mode and clip settle time. Unset keeps the bridge defaults.
 backoff_ms="$(jq -r '.stream_fail_backoff_ms // empty' "$OPTS")"
 [ -n "$backoff_ms" ] && export STREAM_FAIL_BACKOFF_MS="$backoff_ms"
@@ -48,6 +51,9 @@ clip_ms="$(jq -r '.clip_settle_ms // empty' "$OPTS")"
 # Bundled go2rtc is on by default; only pass the override when the user turns it off.
 [ "$(jq -r '.go2rtc_enable // true' "$OPTS")" = "false" ] && export GO2RTC_ENABLE=0
 [ "$(jq -r '.local_event_refresh // true' "$OPTS")" = "false" ] && export EUFY_LOCAL_EVENT_REFRESH=0
+# Optional: the vault password that decodes a v8 "Last event" image. Unset leaves those images undecoded.
+vault_password="$(jq -r '.vault_password // empty' "$OPTS")"
+[ -n "$vault_password" ] && export EUFY_VAULT_PASSWORD="$vault_password"
 
 # Optional Anker Solix (a SEPARATE Anker account from eufy). Empty email/password ⇒ Solix stays off
 # (the bridge enables it only when BOTH are set). Empty country ⇒ the bridge falls back to EUFY_COUNTRY.

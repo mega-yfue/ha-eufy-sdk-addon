@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.0-dev.1
+
+- Rebuild from the current bridge `:dev`, now on the stable eufy-sdk line (`0.7.0` and later betas), released alongside stable 0.10.0. The `no_audio` and `vault_password` options are now in the stable add-on too.
+
 ## 0.9.0-dev.3
 
 - Rebuild from the current bridge `:dev` (eufy-sdk `0.7.0-beta.49`, go2rtc 1.11.0). What's new since 0.9.0-dev.2:
