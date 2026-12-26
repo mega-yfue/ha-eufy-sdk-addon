@@ -8,6 +8,9 @@ configuration:
   country:
     name: Country code
     description: Two-letter account country (e.g. GB, US, DE) — routes the correct eufy region.
+  motion_history_poll_ms:
+    name: T8910 motion history polling (optional)
+    description: Interval in milliseconds for reading HomeBase 3 motion history. Leave empty to disable. Minimum 30000; start with 60000 to limit shared database load.
   transcode_h264:
     name: Convert to H.264 (optional)
     description: Serials of cameras to convert to H.264, comma-separated. For H.265 cameras such as the SoloCam S340, which do not play in browsers. Costs CPU while watched.

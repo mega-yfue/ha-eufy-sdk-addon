@@ -60,6 +60,7 @@ Your main account stays free for the eufy app on your phone.
 | `password` | — | eufy account password |
 | `country` | `GB` | Two-letter country code — routes the eufy region |
 | `poll_ms` | `600000` | How often the bridge re-reads device state from the cloud (ms); `0` disables polling |
+| `motion_history_poll_ms` | *(empty)* | Optional HomeBase 3 T8910 motion history polling, including when push notifications are disabled. Leave empty to disable; minimum `30000` ms. Start with `60000` ms to limit contention for the shared P2P database lock. Requires a bridge image with motion history polling support. Keep the system time zone aligned with the HomeBase time zone. |
 | `stream_idle_ms` | `300000` | Auto-off a **battery** camera's live feed after this long with no detection (ms); `0` disables. Saves battery. Mains cameras keep streaming |
 | `rtsp_idle_off_ms` | `300000` | Turn a **battery** camera's native `rtspStream` OFF after this long idle (ms); `0` disables. Wired cameras untouched |
 | `stream_battery_budget_ms` | *(empty)* | How long a **battery** camera may stream continuously (ms). Empty keeps the SDK default (45 s + 10 s grace), so a watched stream drops every ~55 s. Raise it (e.g. `180000`) to keep it up. Mains cameras ignore it |

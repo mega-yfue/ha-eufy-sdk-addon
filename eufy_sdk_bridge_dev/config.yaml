@@ -70,6 +70,8 @@ schema:
   country: str
   # How often the bridge re-reads device state from the cloud (ms); 0 disables polling.
   poll_ms: int(0,)
+  # Optional HomeBase 3 T8910 motion history polling (ms). Empty disables it.
+  motion_history_poll_ms: "int(30000,2147483647)?"
   # Auto-off a camera's live P2P feed after this long with no detection (ms); 0 disables. Saves battery.
   stream_idle_ms: int(0,)
   # Turn a BATTERY camera's native rtspStream OFF after this long idle (ms); 0 disables. Wired untouched.
