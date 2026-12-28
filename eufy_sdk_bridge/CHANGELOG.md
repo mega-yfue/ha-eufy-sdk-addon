@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.0
+
+- Built on **bridge 0.10.0** (eufy-sdk **0.8.0**). Highlights:
+  - **Battery cameras sleep again.** Since 0.10.0 the bridge kept standalone battery cameras awake by re-reading the device list (which also woke each camera) every 30 to 60 seconds, draining them within a day (mega-yfue/ha-eufy-sdk-bridge#308). The list is now read once and kept current without waking anything.
+  - **Automatic re-login** when eufy ends the session in the background.
+  - **"Last event"** keeps retrying after a detection that arrives during an auto-heal.
+  - **Audio:** a camera whose audio isn't real AAC now gets no audio track (video keeps working) instead of a broken one (mega-yfue/ha-eufy-sdk-bridge#307).
+  - **Recordings** of earlier days can be listed on a HomeBase 3.
+- Pair with **integration 0.9.0** or later.
+
 ## 0.10.0
 
 - Built on **bridge 0.9.0** (eufy-sdk **0.7.0**). Highlights:
