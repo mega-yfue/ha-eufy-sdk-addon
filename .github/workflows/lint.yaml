@@ -37,7 +37,25 @@ jobs:
       - name: ⤵️ Check out code from GitHub
         uses: actions/checkout@v7.0.1
 
-      - name: 🚀 Run Home Assistant App Lint
-        uses: frenck/action-addon-linter@v2.21
+      # frenck/action-addon-linter v2.21, run as a plain script instead of its container action. GitHub
+      # builds a container action's image during job setup, before any step, and that image starts FROM
+      # python on Docker Hub, which refuses the runner's own Docker Hub login, so the lint could not run.
+      # The script and its schemas are the action's own, at the same commit.
+      - name: ⤵️ Check out the app linter
+        uses: actions/checkout@v7.0.1
         with:
-          path: "./${{ matrix.path }}"
+          repository: frenck/action-addon-linter
+          ref: 479f4f053b96ed00a83ce2c7d8f858e22475aa98 # v2.21
+          path: .app-linter
+          persist-credentials: false
+
+      - name: 🚀 Run Home Assistant App Lint
+        env:
+          INPUT_PATH: "./${{ matrix.path }}"
+          INPUT_COMMUNITY: "false"
+        run: |
+          python3 -m venv /tmp/app-linter
+          /tmp/app-linter/bin/pip install --quiet --no-cache-dir -r .app-linter/src/requirements.txt
+          # The script reads its schemas from the filesystem root, where the action's image puts them.
+          sudo cp .app-linter/src/config.schema.json .app-linter/src/build.schema.json /
+          /tmp/app-linter/bin/python .app-linter/src/lint.py

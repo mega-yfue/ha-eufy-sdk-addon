@@ -1,5 +1,61 @@
 # Changelog
 
+## 0.10.0-dev.1
+
+- Rebuild from the current bridge `:dev`, now on the stable eufy-sdk line (`0.7.0` and later betas), released alongside stable 0.10.0. The `no_audio` and `vault_password` options are now in the stable add-on too.
+
+## 0.9.0-dev.3
+
+- Rebuild from the current bridge `:dev` (eufy-sdk `0.7.0-beta.49`, go2rtc 1.11.0). What's new since 0.9.0-dev.2:
+  - **Recordings keep their real length.** Clips recorded through the restream (`camera.record`) came out about
+    5.6× too long, because the bundled go2rtc stamped the audio in the wrong clock. go2rtc 1.11.0 fixes it
+    (ha-eufy-sdk-bridge#276).
+  - **Live view on eufyCam 2C units reporting a variant model** (`T8113-Z`, `T8113-V`) works again
+    (ha-eufy-sdk-bridge#281).
+  - **HomeBase S1 Pro (T9000):** the `486` busy answer after leaving a camera is gone, and the station's
+    refresh read goes over its RTC route instead of logging a P2P timeout (ha-eufy-sdk-bridge#258).
+  - **"Last event" updates sooner** on HomeBase local storage: the new picture is checked for every 2 s
+    after a detection.
+  - **Talkback:** offered wherever the eufy app shows a talk button, and in stereo on the Wired Doorbell 2K
+    (T8200/T8201); a go2rtc backchannel for two-way audio.
+  - **Pan/tilt calibration** for every pan/tilt camera the app can calibrate, and motion tracking where the
+    product names it. Pair with the integration's `dev` for the Calibrate button.
+  - **Live streams of mains cameras run unbounded** the way the app decides mains or battery, including a
+    wired Video Doorbell E340.
+  - **HomeBase 3:** storage health and the drive's status and type; guard mode set per device again.
+  - **Locks:** keypad passcodes on the Smart Lock C33/C30 and FamiLock S3, deleting a keypad user, and lock
+    state and battery from the lock's own status notifications. The Video Smart Lock S330 (T8530) is
+    typed as a doorbell, so its button press reaches the doorbell entity.
+  - **RoboVac:** battery and consumable hours read on startup (Omni S1/S2 Pro/E35,
+    ha-eufy-sdk#76), the dirty-water basin and filter tray, and start/pause/resume/dock on Tuya robots.
+- Known: until the SDK answers each camera's power tier itself, the bridge reports a camera that also has a
+  battery as battery-powered, mains or not: the Floodlight Cam 2 Pro (T8423) and a wired Video Doorbell E340.
+  Their idle streams close like a battery camera's, and Home Assistant doesn't offer recording on them.
+- Run one bridge per eufy account: stable or dev, not both.
+
+## 0.9.0-dev.2
+
+- Rebuild from the current bridge `:dev`. What's new since 0.9.0-dev.1:
+  - **HomeBase 3 storage as sensors.** Internal storage and drive size, used and free are reported as station
+    properties (ha-eufy-sdk-bridge#238). Pair it with the integration's `dev` to see them in GB/GiB with
+    long-term statistics.
+  - **No more crash loop at startup.** A stray resend of the history read could hit the next read and stop the
+    bridge, which on some HomeBase 3 setups happened on most starts. `local_event_refresh: false` now works too
+    (ha-eufy-sdk-bridge#266).
+  - **Login steps are logged.** Each captcha and 2FA answer now logs what eufy made of it: accepted, a new
+    captcha, a code sent, or eufy's refusal with its reason and how long to wait. The answer itself is never
+    logged (ha-eufy-sdk-bridge#267).
+  - **C220 lock activity** from eufy's MQTT notifications, for the integration's Lock event.
+  - **`no_audio` option.** Cameras listed by serial are served as video only, for a camera whose sound the
+    bridge cannot serve, which otherwise delays every live view by about 5 s.
+  - A status page at the add-on's Web UI instead of a 404, RoboVac job actions, per-optic `restreamAudio`,
+    a doorbell's `/clip` file path fix, HomeBase 3 drive downloads, and go2rtc registry reconciliation.
+- Run one bridge per eufy account: stable or dev, not both.
+
+## 0.9.0-dev.1
+
+- Dev channel for the **0.9.0** line, tracking the bridge `:dev` image. Same as stable **0.9.0** — availability overhaul, live audio, instant battery live view, HomeBase 3 recordings, Full-HD NVR — plus the new `transcode_h264` / `transcode_width` and `local_event_refresh` options. Pair with **integration 0.8.0**. Run one bridge per eufy account (stable or dev, not both).
+
 ## 0.7.0-dev.1
 
 - Rebuild from the current bridge `:dev`: **bridge 0.6.0 on the newest eufy-sdk beta (`0.5.0-beta.x`)**,

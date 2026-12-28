@@ -1,6 +1,6 @@
 # https://developers.home-assistant.io/docs/add-ons/configuration#add-on-configuration
 name: eufy-sdk bridge
-version: "0.7.0"
+version: "0.10.0"
 slug: eufy_sdk_bridge
 description: Runs the ha-eufy-sdk bridge (WS control + HTTP video + go2rtc) for the eufy-sdk HACS integration.
 url: "https://github.com/mega-yfue/ha-eufy-sdk-addon/tree/main/eufy_sdk_bridge"
@@ -105,6 +105,9 @@ schema:
   # camera with no readable local storage (e.g. a standalone mains Floodlight, no HomeBase): those
   # queries return nothing yet hammer the camera with ~26 P2P requests per detection. See bridge #139.
   local_event_refresh: bool
+  # The Local Advanced Encryption (vault) password from the eufy app. Only for a HomeBase whose "Last
+  # event" image is v8-encrypted (log: starts "v8_eufysecurity:"); empty leaves those images undecoded.
+  vault_password: "password?"
   # Anker Solix account (separate from eufy). Fill BOTH email + password to enable Solix; empty = off.
   solix_email: "str?"
   solix_password: "password?"

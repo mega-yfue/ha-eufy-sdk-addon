@@ -1,5 +1,74 @@
 # Changelog
 
+## 0.10.0
+
+- Built on **bridge 0.9.0** (eufy-sdk **0.7.0**). Highlights:
+  - **eufy-sdk 0.7.0:** RTC devices (NVR S4, standalone doorbells such as the T8223) go through the same native client the eufy app uses, and settings are written and read the way each product's own settings bundle does. That brings the lock fixes (C30, T85P0, the T8510 through a T8021 bridge), the floodlight switch on the T8422 and the wall light T81A0, and camera power sent without waiting for an answer the camera never gives.
+  - **Battery camera live view:** the "waking up" picture is only sent in a codec the camera is known to use, so H.265 cameras such as the eufyCam 3 (T8170) no longer stall on it (#93).
+  - **Recordings keep their real length:** go2rtc 1.11.0 stamps restreamed AAC audio in the right clock (#82).
+  - **"Last event" updates sooner** on HomeBase local storage, and a station that never answers the history read no longer holds it up.
+  - **Talkback** with a go2rtc backchannel; **pan/tilt calibration**; **restart** for a standalone camera; RoboVac job actions; HomeBase 3 storage health.
+- New options (from the dev channel):
+  - **`no_audio`** — cameras served as video only, for a camera whose sound the bridge can't serve, whose live view otherwise fails to open in Home Assistant.
+  - **`vault_password`** — the eufy app's Local Advanced Encryption password, to decode a HomeBase camera's v8-encrypted "Last event" image.
+- **Changed with eufy-sdk 0.7.0:** the NVR's Full-HD output choice is gone (the SDK follows the eufy app, which has none). Per-lens views stay, now taken from the lenses each product's description lists.
+- Pair with **integration 0.9.0**.
+
+## 0.9.0
+
+- Built on **bridge 0.8.0** (eufy-sdk **0.6.0**). Highlights:
+  - **Availability is honest now** — a camera the bridge has recently heard from stays available even without a live P2P session, so push-only cameras and quiet battery cams no longer flap *unavailable*.
+  - **Live audio** for camera streams (served to go2rtc), with instant start so a waking camera doesn't lose the first seconds.
+  - **Instant live view for battery cameras**, and settings written mid-stream are no longer undone a few seconds later.
+  - **HomeBase 3 recordings**: list and download stored clips; H.265 clips mux correctly.
+  - **Full-HD NVR** output; known H.265 cameras skip the slow format probe.
+- New options:
+  - **`transcode_h264`** / **`transcode_width`** — convert listed H.265 cameras to H.264 for players that can't do H.265 (a Raspberry Pi's Chromium, Chrome over WebRTC). Costs a CPU encode while someone watches.
+  - **`local_event_refresh`** — turn OFF the HomeBase/local-storage "Last event" refresh for a camera with no readable local storage (e.g. a standalone mains Floodlight), which otherwise hammers it with P2P reads per detection.
+
+## 0.8.2
+
+- Built on **bridge 0.7.2**. Headline fix:
+  - **HomeBase-attached cameras no longer show as *unavailable* when they're actually online.** A camera on
+    a HomeBase is now treated as reachable while its HomeBase has a live connection, instead of being marked
+    offline just because it hadn't sent a status frame recently. (If you rolled the integration back to 0.6.0
+    to work around this, you can move back to the current integration once this is installed.)
+- Also from bridge 0.7.2:
+  - **T8400/T8410** live feeds use a raw-H.264 input so they're not mis-probed (fewer black-screen/stall cases).
+  - Each device now reports the **station it hangs off**, so the integration can tell HomeBase-attached cameras from standalone ones.
+  - **Optical views** for multi-lens cameras; **PTZ** routed through the live stream's session.
+  - Opt-in **person-from-record** upgrade (`EUFY_PERSON_FROM_RECORD`).
+- No new options.
+
+## 0.8.1
+
+- Built on **bridge 0.7.1** (still eufy-sdk 0.5.0), which brings the backlog of merged bridge fixes:
+  - **Live view works on camera-style locks** (e.g. T8530 Video Smart Lock): `/stream` now falls back
+    when the SDK withholds the usual readable path.
+  - **"Last event" keeps refreshing** instead of going quiet after a few empty HomeBase replies.
+  - **SmartDrop (T8790)**: an `openLid` action.
+  - **Pre-warm actually pre-warms** when you enable it (it was warming nothing).
+  - **go2rtc ports are configurable** from the environment, and raw HEVC streams are no longer
+    mislabelled as H.264.
+  - **`EUFY_LOCAL_EVENT_REFRESH`** can disable the on-detection local refresh for cameras without
+    readable local storage (stops `history query … raw 0B` noise).
+  - Optional **timestamped logs**.
+- No new options.
+
+## 0.8.0
+
+- Built on **bridge 0.7.0** (now **eufy-sdk 0.5.0**, up from 0.4.0). For the add-on, this means:
+  - **Video Doorbell Dual (T8213) now gets a doorbell button entity.** Its press was reaching the
+    bridge but wasn't surfaced; the SDK now types it from the doorbell tables.
+  - **T8210C** is recognised as a Video Doorbell.
+  - **Siren** works on a camera behind a **HomeBase S1 Pro**.
+  - **"Last event" thumbnails in the newer `v2_` format now decode**, including covers whose colour
+    tables are encrypted.
+  - **Lock** actuation fixes (HomeBase 3 route) and more reliable push delivery.
+  - **Broader device support**: PTZ for the T8E00 and the T8354 Baby Monitor E21; the E330 Pro (T8600)
+    spotlight switch.
+- No new options.
+
 ## 0.7.0
 
 - Built on **bridge 0.6.0** (still eufy-sdk 0.4.0). For the add-on, this means:
