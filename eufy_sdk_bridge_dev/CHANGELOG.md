@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.0-dev.1
+
+- Rebuild from the current bridge `:dev`, released alongside stable 0.11.0 (bridge 0.10.0, eufy-sdk 0.8.0), including the battery-drain fix (mega-yfue/ha-eufy-sdk-bridge#308).
+
 ## 0.10.0-dev.1
 
 - Rebuild from the current bridge `:dev`, now on the stable eufy-sdk line (`0.7.0` and later betas), released alongside stable 0.10.0. The `no_audio` and `vault_password` options are now in the stable add-on too.
