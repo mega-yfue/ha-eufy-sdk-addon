@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0-dev.4
+
+Rebuild from the current bridge `:dev` on eufy-sdk `0.9.0-beta.25`. New since 0.11.0-dev.3:
+
+- Talkback: the go2rtc backchannel is now encoded as mono (stereo only on the T8200/T8201) and declares its format, so go2rtc 1.10+ sends raw A-law instead of NUT. Before, a T8214 or T8215 refused the stereo stream, and the NUT data would have reached the speaker as noise (mega-yfue/ha-eufy-sdk-bridge#322, thanks @Khaled-rmadi).
+- `/healthz` reports how many push messages arrived and how long ago the last one was (`pushMessages`, `lastPushAgoSec`), so a silent push connection shows up (mega-yfue/ha-eufy-sdk-bridge#346).
+
 ## 0.11.0-dev.3
 
 Rebuild from the current bridge `:dev`. New since 0.11.0-dev.2:
