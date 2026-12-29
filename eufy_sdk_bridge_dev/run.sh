@@ -16,6 +16,11 @@ export EUFY_SESSION="/data/.eufy-session.json"
 # Reachable through ingress + the hosted go2rtc ports (not just localhost).
 export BRIDGE_HOST="0.0.0.0"
 
+# Allow recording metadata only with explicit consent. Existing installs omit this key.
+if [ "$(jq -r '.nvr_person_history == true' "$OPTS")" = "true" ]; then
+  export EUFY_NVR_PERSON_HISTORY=1
+fi
+
 # Optional tuning → bridge env. Defaults in config.yaml mirror the bridge's own, so these are a no-op
 # unless the user changes them. debug is a bool option; map it to the truthy string the bridge expects.
 export EUFY_POLL_MS="$(jq -r '.poll_ms // 600000' "$OPTS")"

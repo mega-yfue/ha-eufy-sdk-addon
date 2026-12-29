@@ -1,4 +1,7 @@
 configuration:
+  nvr_person_history:
+    name: NVR person history
+    description: Allow bridge clients to query recorded person detections and recognized names on a T8N00. Enable only on a trusted network.
   email:
     name: eufy email
     description: The email of the eufy account the bridge logs in with.

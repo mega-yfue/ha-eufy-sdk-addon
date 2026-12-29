@@ -70,6 +70,7 @@ Your main account stays free for the eufy app on your phone.
 | `snapshot_live` | *(empty = `auto`)* | How the still on a camera tile is taken. `auto`: **mains** cameras get a fresh live still; **battery** cameras are not woken and answer from their last-event thumbnail or last streamed frame. `on`: always take a live still (wakes battery cameras). `off`: never |
 | `clip_settle_ms` | *(empty)* | How long after a detection the latest-recording clip waits before downloading it from a HomeBase 2 (ms), so the station has finished writing it. Set it at least to the camera's clip length. Empty keeps the bridge default (`30000`) |
 | `prewarm` | `false` | Speculatively open a camera's P2P on a high-intent event (doorbell/person/pet/package) so live view starts instantly. Holds a battery camera's radio ~28s per event |
+| `nvr_person_history` | `false` | Allow bridge clients to query T8N00 person recordings and recognized names without push. Requires a bridge supporting `device.personHistory`. Use a trusted network. Home Assistant can store names in history. This data can be delayed and must never authorize entry. |
 | `event_log` | `true` | Log one line per push/semantic event (what it is, clients reached, image fetches) |
 | `debug` | `false` | Verbose bridge logging (WS commands, control timing, P2P connect/close) |
 | `debug_p2p` | `false` | Additionally route the raw per-frame P2P transport logs (very noisy) |
