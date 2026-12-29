@@ -34,6 +34,8 @@ transcode="$(jq -r '.transcode_h264 // empty' "$OPTS")"
 [ -n "$transcode" ] && export TRANSCODE_H264="$transcode"
 transcode_width="$(jq -r '.transcode_width // empty' "$OPTS")"
 [ -n "$transcode_width" ] && export TRANSCODE_WIDTH="$transcode_width"
+transcode_maxrate="$(jq -r '.transcode_maxrate_kbps // empty' "$OPTS")"
+[ -n "$transcode_maxrate" ] && export TRANSCODE_MAXRATE_KBPS="$transcode_maxrate"
 # Optional: cameras served as video only (no audio source in go2rtc). Unset keeps audio for every camera.
 no_audio="$(jq -r '.no_audio // empty' "$OPTS")"
 [ -n "$no_audio" ] && export NO_AUDIO="$no_audio"
