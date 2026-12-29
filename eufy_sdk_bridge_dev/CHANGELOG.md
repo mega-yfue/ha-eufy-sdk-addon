@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0-dev.3
+
+Rebuild from the current bridge `:dev`. New since 0.11.0-dev.2:
+
+- With `debug` on, a push that names people in `objects` (a face-recognition push) also logs that field's structure with every value masked (`push objects shape:`), so the layout can be shared without revealing who was recognised (mega-yfue/ha-eufy-sdk-bridge#342, for #79).
+
 ## 0.11.0-dev.2
 
 Rebuild from the current bridge `:dev` on eufy-sdk `0.9.0-beta.17`. New since 0.11.0-dev.1:
