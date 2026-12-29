@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.11.0-dev.3
+
+Rebuild from the current bridge `:dev`. New since 0.11.0-dev.2:
+
+- With `debug` on, a push that names people in `objects` (a face-recognition push) also logs that field's structure with every value masked (`push objects shape:`), so the layout can be shared without revealing who was recognised (mega-yfue/ha-eufy-sdk-bridge#342, for #79).
+
+## 0.11.0-dev.2
+
+Rebuild from the current bridge `:dev` on eufy-sdk `0.9.0-beta.17`. New since 0.11.0-dev.1:
+
+- **Live audio** on cameras whose audio frames the SDK misread (E340, E30 and others): each frame's layout is read from its header (mega-yfue/eufy-sdk#945).
+- **"Last event"** no longer shows the previous event's picture on a camera with both a push thumbnail and HomeBase covers, and still follows the push thumbnail with `local_event_refresh: false` (mega-yfue/ha-eufy-sdk-bridge#337).
+- **Recorder stream** `<serial>_live` without the instant-start picture (#330), **Quick Response** on doorbells (#329), the **motion-activated light** action (#332), and H.264 settings in the device summary for the integration's per-camera toggle (#333).
+- New options: `transcode_maxrate_kbps` (#116) and the NVR person history opt-in (#102). `event_log`, `go2rtc_enable` and `local_event_refresh` can be turned off again (#115).
+- A stream client that needs a 2FA code now asks for it instead of retrying (#323); a lock command the lock never answered reports an error (#335); `availabilityChanged` events (#338); a `?mode=live` snapshot is kept as the last live picture (#336); undecoded pushes are logged with `debug` (#334).
+
 ## 0.11.0-dev.1
 
 - Rebuild from the current bridge `:dev`, released alongside stable 0.11.0 (bridge 0.10.0, eufy-sdk 0.8.0), including the battery-drain fix (mega-yfue/ha-eufy-sdk-bridge#308).

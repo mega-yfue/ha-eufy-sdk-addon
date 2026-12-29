@@ -7,7 +7,7 @@
 # the same account displaces the first's session). `stage: experimental` hides it from the store unless
 # the user's profile has Advanced Mode on.
 name: eufy-sdk bridge (dev)
-version: "0.11.0-dev.1"
+version: "0.11.0-dev.3"
 slug: eufy_sdk_bridge_dev
 stage: experimental
 description: Development/edge build of the ha-eufy-sdk bridge — tracks the bridge :dev image. Run one bridge per eufy account.
@@ -55,6 +55,7 @@ options:
   debug_p2p: false
   go2rtc_enable: true
   local_event_refresh: true
+  nvr_person_history: false
   # ── Anker Solix (optional; a SEPARATE Anker account from eufy) ──────────────────────────────────
   # Leave email + password empty to keep Solix OFF. Fill BOTH to add the Solarbank / smart-meter
   # entities. The rest mirror the bridge defaults, so leaving them is a no-op.
@@ -84,6 +85,8 @@ schema:
   transcode_h264: "str?"
   # Width a converted camera is scaled to (height follows). Empty = bridge default (1280); 0 keeps its size.
   transcode_width: "int(0,)?"
+  # Bitrate cap of a converted camera, kbit/s (buffer two thirds of it). Empty = bridge default (1500).
+  transcode_maxrate_kbps: "int(1,)?"
   # Cameras served as video only, by serial, comma-separated: for a camera whose sound the bridge cannot
   # serve (it sends aac-eld or g711a, or its microphone is off), which otherwise delays every live view ~5 s.
   no_audio: "str?"
@@ -102,6 +105,7 @@ schema:
   prewarm: bool
   # Log one line per push/semantic event (what it is, clients reached, image fetches). On by default.
   event_log: bool
+  nvr_person_history: "bool?"
   # Verbose bridge logging (WS commands, control timing, P2P connect/close). Off by default.
   debug: bool
   # Additionally route the raw per-frame P2P transport logs (very noisy). Off by default.
