@@ -50,12 +50,12 @@ clip_ms="$(jq -r '.clip_settle_ms // empty' "$OPTS")"
 # Feature toggle: speculative P2P prewarm on high-intent events (off by default).
 [ "$(jq -r '.prewarm // false' "$OPTS")" = "true" ] && export BRIDGE_PREWARM=1
 # Per-event log line is on by default in the bridge; only override when the user turns it off.
-[ "$(jq -r '.event_log // true' "$OPTS")" = "false" ] && export BRIDGE_EVENT_LOG=0
+[ "$(jq -r '.event_log' "$OPTS")" = "false" ] && export BRIDGE_EVENT_LOG=0
 [ "$(jq -r '.debug // false' "$OPTS")" = "true" ] && export BRIDGE_DEBUG=1
 [ "$(jq -r '.debug_p2p // false' "$OPTS")" = "true" ] && export BRIDGE_DEBUG_P2P=1
 # Bundled go2rtc is on by default; only pass the override when the user turns it off.
-[ "$(jq -r '.go2rtc_enable // true' "$OPTS")" = "false" ] && export GO2RTC_ENABLE=0
-[ "$(jq -r '.local_event_refresh // true' "$OPTS")" = "false" ] && export EUFY_LOCAL_EVENT_REFRESH=0
+[ "$(jq -r '.go2rtc_enable' "$OPTS")" = "false" ] && export GO2RTC_ENABLE=0
+[ "$(jq -r '.local_event_refresh' "$OPTS")" = "false" ] && export EUFY_LOCAL_EVENT_REFRESH=0
 # Optional: the vault password that decodes a v8 "Last event" image. Unset leaves those images undecoded.
 vault_password="$(jq -r '.vault_password // empty' "$OPTS")"
 [ -n "$vault_password" ] && export EUFY_VAULT_PASSWORD="$vault_password"
