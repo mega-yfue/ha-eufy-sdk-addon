@@ -24,6 +24,9 @@ fi
 # Optional tuning → bridge env. Defaults in config.yaml mirror the bridge's own, so these are a no-op
 # unless the user changes them. debug is a bool option; map it to the truthy string the bridge expects.
 export EUFY_POLL_MS="$(jq -r '.poll_ms // 600000' "$OPTS")"
+# Optional: motion history polling. Unset keeps it off.
+motion_history_poll_ms="$(jq -r '.motion_history_poll_ms // empty' "$OPTS")"
+[ -n "$motion_history_poll_ms" ] && export EUFY_MOTION_HISTORY_POLL_MS="$motion_history_poll_ms"
 export STREAM_IDLE_MS="$(jq -r '.stream_idle_ms // 300000' "$OPTS")"
 export RTSP_IDLE_OFF_MS="$(jq -r '.rtsp_idle_off_ms // 300000' "$OPTS")"
 # Optional: battery stream budget. Unset keeps the SDK default, so only pass it when the user sets one.
