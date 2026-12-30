@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.11.0-dev.5
+
+Rebuild from the current bridge `:dev` on eufy-sdk `0.9.0-beta.34`. New since 0.11.0-dev.4:
+
+**Live view and sound**
+
+- A live view of a camera whose codec the bridge doesn't know in advance, such as the T8214, no longer waits about 3 s while ffmpeg measures the frame rate (mega-yfue/ha-eufy-sdk-bridge#370).
+- T8N00: sound and picture follow the camera's own clock, which should end the stutter (mega-yfue/ha-eufy-sdk-bridge#362, mega-yfue/ha-eufy-sdk-bridge#365, thanks @fubo08), bursts on video-only feeds are spaced out (mega-yfue/ha-eufy-sdk-bridge#352, thanks @kitos9112), and a live snapshot no longer interrupts a running live view (mega-yfue/ha-eufy-sdk-bridge#353, thanks @fubo08).
+- Dual-lens cameras: the main stream asks for the main lens explicitly, and switching lenses no longer blocks the camera for 30 s (mega-yfue/ha-eufy-sdk-bridge#351, mega-yfue/ha-eufy-sdk-bridge#356, thanks @kitos9112).
+- Talk keeps running through an oversized audio frame, and ending it no longer drops the video (mega-yfue/ha-eufy-sdk-bridge#368). A talk refused for the camera's codec is now logged (mega-yfue/ha-eufy-sdk-bridge#354).
+
+**Recordings and events**
+
+- H.265 clips are labelled `hvc1`, so Apple devices can play them (mega-yfue/ha-eufy-sdk-bridge#366).
+- A clip from an earlier day downloads from a HomeBase 3 with a drive even when its camera has no recording today (mega-yfue/ha-eufy-sdk-bridge#367).
+- New option `motion_history_poll_ms`: reads T8910 motion from the HomeBase 3's own history, for sensors whose notifications are off in the eufy app. Off by default; start with `60000` (mega-yfue/ha-eufy-sdk-bridge#312 and #111, thanks @milanpeterka1-oss).
+- Treat toss for the T7200 dog camera (mega-yfue/ha-eufy-sdk-bridge#233, thanks @Benny-Lewis). The button needs an integration build that has it.
+- Ready for the names of visitors a doorbell recognises itself; this still needs a later eufy-sdk beta (mega-yfue/ha-eufy-sdk-bridge#363).
+
+**Reliability**
+
+- A HomeBase that stops answering no longer ends the bridge. Only that station is retried, after 10 minutes and then at growing intervals of up to 2 hours (mega-yfue/ha-eufy-sdk-bridge#372).
+- A failed "Last event" read no longer leaves listeners behind (mega-yfue/ha-eufy-sdk-bridge#350, thanks @kitos9112).
+- The event log names an `/audio` request as `/audio` (mega-yfue/ha-eufy-sdk-bridge#371).
+
 ## 0.11.0-dev.4
 
 Rebuild from the current bridge `:dev` on eufy-sdk `0.9.0-beta.25`. New since 0.11.0-dev.3:
