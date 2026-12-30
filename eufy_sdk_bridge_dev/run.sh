@@ -13,6 +13,9 @@ export EUFY_EMAIL="$(jq -r '.email // ""' "$OPTS")"
 export EUFY_PASSWORD="$(jq -r '.password // ""' "$OPTS")"
 export EUFY_COUNTRY="$(jq -r '.country // "GB"' "$OPTS")"
 export EUFY_SESSION="/data/.eufy-session.json"
+# Optional: a device id of this install's own. Unset keeps the one derived from the email.
+device_id="$(jq -r '.device_id // empty' "$OPTS")"
+[ -n "$device_id" ] && export BRIDGE_OPENUDID="$device_id"
 # Reachable through ingress + the hosted go2rtc ports (not just localhost).
 export BRIDGE_HOST="0.0.0.0"
 
