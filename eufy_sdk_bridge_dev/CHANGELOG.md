@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.0-dev.6
+
+Rebuild from the current bridge `:dev`, still on eufy-sdk `0.9.0-beta.34`. New since 0.11.0-dev.5:
+
+- New option `device_id`: gives this install a device id of its own (16 characters, `0-9` and `a-f`). It's for testing whether eufy sends pushes to only one of two installs on the same account. Leave it empty unless you're asked to try it (#124).
+- Starting the bridge no longer wakes standalone battery cameras to ask for a list of known faces (mega-yfue/ha-eufy-sdk-bridge#373).
+- A smart lock's alarm, such as a bolt that couldn't extend, is passed on as a `lockAlarm` event (mega-yfue/ha-eufy-sdk-bridge#374). Home Assistant shows it once the integration has a sensor for it.
+
 ## 0.11.0-dev.5
 
 Rebuild from the current bridge `:dev` on eufy-sdk `0.9.0-beta.34`. New since 0.11.0-dev.4:
