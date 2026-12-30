@@ -11,6 +11,9 @@ configuration:
   country:
     name: Country code
     description: Tweeletterige landcode van het account (bijv. NL, GB, US) waarmee de juiste eufy-regio wordt geselecteerd.
+  device_id:
+    name: Apparaat-id (optioneel)
+    description: Het apparaat-id waarmee de bridge inlogt, 16 tekens 0-9 en a-f. Laat leeg bij één bridge die normaal gebeurtenissen ontvangt. Na een wijziging kan eufy om een nieuwe 2FA-code vragen.
   motion_history_poll_ms:
     name: T8910-bewegingsgeschiedenis ophalen (optioneel)
     description: Interval in milliseconden voor het ophalen van de bewegingsgeschiedenis van HomeBase 3. Laat leeg om dit uit te schakelen. Minimaal 30000; begin met 60000 om de belasting van de gedeelde database te beperken.

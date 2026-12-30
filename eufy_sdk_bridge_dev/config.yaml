@@ -69,6 +69,9 @@ schema:
   email: str
   password: password
   country: str
+  # The device id this bridge logs in with, 16 characters 0-9 a-f. Empty derives it from the email, so every
+  # install on the account shares it.
+  device_id: "match(^([0-9a-f]{16})?$)?"
   # How often the bridge re-reads device state from the cloud (ms); 0 disables polling.
   poll_ms: int(0,)
   # Optional HomeBase 3 T8910 motion history polling (ms). Empty disables it.

@@ -11,6 +11,9 @@ configuration:
   country:
     name: Country code
     description: Two-letter account country (e.g. GB, US, DE) — routes the correct eufy region.
+  device_id:
+    name: Device id (optional)
+    description: The device id the bridge logs in with, 16 characters 0-9 and a-f. Leave empty for a single bridge that receives events normally. eufy may ask for a new 2FA code after a change.
   motion_history_poll_ms:
     name: T8910 motion history polling (optional)
     description: Interval in milliseconds for reading HomeBase 3 motion history. Leave empty to disable. Minimum 30000; start with 60000 to limit shared database load.
