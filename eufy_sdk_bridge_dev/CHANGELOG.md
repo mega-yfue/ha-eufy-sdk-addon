@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.0-dev.7
+
+Rebuild from the current bridge `:dev` on eufy-sdk `0.9.0-beta.41`. New since 0.11.0-dev.6:
+
+- **Sound and picture in sync with `transcode_h264`:** the picture of a converted camera was shown 0.3 to 1 s after its sound, later on a processor with more cores. In our test the delay is now about 0.1 s (mega-yfue/ha-eufy-sdk-bridge#376, for mega-yfue/ha-eufy-sdk-bridge#307). Cameras that aren't converted are unchanged.
+- Motion, person and vehicle alerts for something just outside the picture, such as on a T8426 floodlight camera, now arrive as motion, person and vehicle events (mega-yfue/eufy-sdk#998).
+- NVR S4 (T8N00): a second viewer who asks for another lens is told the camera is busy instead of getting the first viewer's picture (mega-yfue/eufy-sdk#974), and a search that finds no recordings answers at once instead of timing out (mega-yfue/eufy-sdk#970). Thanks @kitos9112.
+- A slow refresh no longer replaces a newer device list (mega-yfue/eufy-sdk#973, thanks @kitos9112).
+- Smart locks: adding, changing, listing and deleting keypad codes sends the same commands as the eufy app (mega-yfue/eufy-sdk#949).
+
 ## 0.11.0-dev.6
 
 Rebuild from the current bridge `:dev`, still on eufy-sdk `0.9.0-beta.34`. New since 0.11.0-dev.5:
