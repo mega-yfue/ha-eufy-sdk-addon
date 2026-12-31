@@ -15,10 +15,10 @@ configuration:
     name: Apparaat-id (optioneel)
     description: Het apparaat-id waarmee de bridge inlogt, 16 tekens 0-9 en a-f. Laat leeg bij één bridge die normaal gebeurtenissen ontvangt. Na een wijziging kan eufy om een nieuwe 2FA-code vragen.
   legacy_push:
-    name: Oudere pushdienst (test)
-    description: Zet dit alleen aan als erom gevraagd is. Logt ook in bij de oudere dienst van eufy en meldt zich daar aan voor pushmeldingen. eufy kan een tweede 2FA-code mailen.
+    name: Oudere pushdienst (optioneel)
+    description: Zet dit alleen aan als push verbonden is maar er nooit een gebeurtenis binnenkomt. Logt ook in bij de oudere dienst van eufy en meldt zich daar aan voor pushmeldingen. eufy kan een tweede 2FA-code mailen.
   legacy_push_code:
-    name: 2FA-code oudere pushdienst (test)
+    name: 2FA-code oudere pushdienst (optioneel)
     description: De code die eufy voor de oudere dienst heeft gemaild. Vul hem in en herstart als het logboek erom vraagt. Hij wordt één keer gebruikt.
   motion_history_poll_ms:
     name: T8910-bewegingsgeschiedenis ophalen (optioneel)
