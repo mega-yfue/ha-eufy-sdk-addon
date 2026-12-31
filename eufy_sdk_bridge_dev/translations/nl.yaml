@@ -14,6 +14,12 @@ configuration:
   device_id:
     name: Apparaat-id (optioneel)
     description: Het apparaat-id waarmee de bridge inlogt, 16 tekens 0-9 en a-f. Laat leeg bij één bridge die normaal gebeurtenissen ontvangt. Na een wijziging kan eufy om een nieuwe 2FA-code vragen.
+  legacy_push:
+    name: Oudere pushdienst (test)
+    description: Zet dit alleen aan als erom gevraagd is. Logt ook in bij de oudere dienst van eufy en meldt zich daar aan voor pushmeldingen. eufy kan een tweede 2FA-code mailen.
+  legacy_push_code:
+    name: 2FA-code oudere pushdienst (test)
+    description: De code die eufy voor de oudere dienst heeft gemaild. Vul hem in en herstart als het logboek erom vraagt. Hij wordt één keer gebruikt.
   motion_history_poll_ms:
     name: T8910-bewegingsgeschiedenis ophalen (optioneel)
     description: Interval in milliseconden voor het ophalen van de bewegingsgeschiedenis van HomeBase 3. Laat leeg om dit uit te schakelen. Minimaal 30000; begin met 60000 om de belasting van de gedeelde database te beperken.

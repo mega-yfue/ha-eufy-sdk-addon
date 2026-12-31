@@ -14,6 +14,12 @@ configuration:
   device_id:
     name: Device id (optional)
     description: The device id the bridge logs in with, 16 characters 0-9 and a-f. Leave empty for a single bridge that receives events normally. eufy may ask for a new 2FA code after a change.
+  legacy_push:
+    name: Older push service (test)
+    description: Only turn this on if you were asked to. Also signs in to eufy's older service and registers for push notifications there. eufy may email a second 2FA code.
+  legacy_push_code:
+    name: Older push service 2FA code (test)
+    description: The code eufy emailed for the older service. Fill it in and restart when the log asks for it. It is used once.
   motion_history_poll_ms:
     name: T8910 motion history polling (optional)
     description: Interval in milliseconds for reading HomeBase 3 motion history. Leave empty to disable. Minimum 30000; start with 60000 to limit shared database load.
