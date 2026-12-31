@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.0-dev.8
+
+Rebuild from the current bridge `:dev` on eufy-sdk `0.9.0-beta.49`. New since 0.11.0-dev.7:
+
+- **Test options `legacy_push` and `legacy_push_code`**, for when push connects but no event ever arrives: the bridge also signs in to eufy's older service and registers for push there (mega-yfue/ha-eufy-sdk-bridge#378, for mega-yfue/ha-eufy-sdk-bridge#157). Leave them empty unless you're asked to try them.
+- NVR S4 (T8N00): two or more cameras can be watched at the same time without ending each other's live view (mega-yfue/eufy-sdk#962, thanks @fubo08), and a live view is no longer reported as refused while its picture or sound is already arriving (mega-yfue/eufy-sdk#991).
+- Doorbells that recognise faces without a HomeBase, such as the T8214, now send a person event for a recognised visitor (mega-yfue/eufy-sdk#995).
+- An alarm stopped from the keypad, the hub or the device is reported as stopped, not as still going (mega-yfue/eufy-sdk#1006).
+
 ## 0.11.0-dev.7
 
 Rebuild from the current bridge `:dev` on eufy-sdk `0.9.0-beta.41`. New since 0.11.0-dev.6:
