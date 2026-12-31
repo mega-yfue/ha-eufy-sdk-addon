@@ -7,7 +7,7 @@
 # the same account displaces the first's session). `stage: experimental` hides it from the store unless
 # the user's profile has Advanced Mode on.
 name: eufy-sdk bridge (dev)
-version: "0.11.0-dev.7"
+version: "0.11.0-dev.8"
 slug: eufy_sdk_bridge_dev
 stage: experimental
 description: Development/edge build of the ha-eufy-sdk bridge — tracks the bridge :dev image. Run one bridge per eufy account.
@@ -72,6 +72,10 @@ schema:
   # The device id this bridge logs in with, 16 characters 0-9 a-f. Empty derives it from the email, so every
   # install on the account shares it.
   device_id: "match(^([0-9a-f]{16})?$)?"
+  # Test for push that connects but stays silent: also sign in to eufy's older service and register for push
+  # there. The code is the one eufy emails for that sign-in.
+  legacy_push: "bool?"
+  legacy_push_code: "match(^([0-9]{4,8})?$)?"
   # How often the bridge re-reads device state from the cloud (ms); 0 disables polling.
   poll_ms: int(0,)
   # Optional HomeBase 3 T8910 motion history polling (ms). Empty disables it.
