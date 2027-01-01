@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.12.0-dev.1
+
+Rebuild from the current bridge `:dev`, released alongside stable 0.12.0 (bridge 0.11.0, eufy-sdk 0.9.0). The options `legacy_push`, `legacy_push_code`, `motion_history_poll_ms`, `transcode_maxrate_kbps` and `nvr_person_history` are now in the stable add-on too. New since 0.11.0-dev.9:
+
+- A camera's security alert arrives as motion, person, vehicle or animal (mega-yfue/eufy-sdk#1005), and a classic Wi-Fi lock shows its new state after a lock or unlock (mega-yfue/eufy-sdk#912).
+- A detection switch keeps its new value after you change it (mega-yfue/eufy-sdk#1028).
+- HomeBase 3: clips from before a camera changed its channel download (mega-yfue/eufy-sdk#996), and so does an older clip whose day wasn't listed since the restart (mega-yfue/ha-eufy-sdk-bridge#384).
+- NVR S4 (T8N00): both lenses of a camera can be watched at the same time (mega-yfue/eufy-sdk#1012), and a camera with several lenses has a view with all of them in one picture (mega-yfue/ha-eufy-sdk-bridge#375). Thanks @fubo08.
+- An entry sensor that reports its battery level shows it (mega-yfue/eufy-sdk#1029).
+
 ## 0.11.0-dev.9
 
 Rebuild from the current bridge `:dev` on eufy-sdk `0.9.0-beta.57`. New since 0.11.0-dev.8:
