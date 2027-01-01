@@ -16,7 +16,7 @@ export EUFY_SESSION="/data/.eufy-session.json"
 # Optional: a device id of this install's own. Unset keeps the one derived from the email.
 device_id="$(jq -r '.device_id // empty' "$OPTS")"
 [ -n "$device_id" ] && export BRIDGE_OPENUDID="$device_id"
-# Optional test: register for push with eufy's older service too, and the 2FA code of that sign-in.
+# Optional: register for push with eufy's older service too, and the 2FA code of that sign-in.
 [ "$(jq -r '.legacy_push // false' "$OPTS")" = "true" ] && export EUFY_LEGACY_PUSH=1
 legacy_push_code="$(jq -r '.legacy_push_code // empty' "$OPTS")"
 [ -n "$legacy_push_code" ] && export EUFY_LEGACY_PUSH_CODE="$legacy_push_code"
