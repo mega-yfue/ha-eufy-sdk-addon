@@ -13,12 +13,24 @@ export EUFY_EMAIL="$(jq -r '.email // ""' "$OPTS")"
 export EUFY_PASSWORD="$(jq -r '.password // ""' "$OPTS")"
 export EUFY_COUNTRY="$(jq -r '.country // "GB"' "$OPTS")"
 export EUFY_SESSION="/data/.eufy-session.json"
+# Optional: register for push with eufy's older service too, and the 2FA code of that sign-in.
+[ "$(jq -r '.legacy_push // false' "$OPTS")" = "true" ] && export EUFY_LEGACY_PUSH=1
+legacy_push_code="$(jq -r '.legacy_push_code // empty' "$OPTS")"
+[ -n "$legacy_push_code" ] && export EUFY_LEGACY_PUSH_CODE="$legacy_push_code"
 # Reachable through ingress + the hosted go2rtc ports (not just localhost).
 export BRIDGE_HOST="0.0.0.0"
+
+# Allow recording metadata only with explicit consent. Existing installs omit this key.
+if [ "$(jq -r '.nvr_person_history == true' "$OPTS")" = "true" ]; then
+  export EUFY_NVR_PERSON_HISTORY=1
+fi
 
 # Optional tuning → bridge env. Defaults in config.yaml mirror the bridge's own, so these are a no-op
 # unless the user changes them. debug is a bool option; map it to the truthy string the bridge expects.
 export EUFY_POLL_MS="$(jq -r '.poll_ms // 600000' "$OPTS")"
+# Optional: motion history polling. Unset keeps it off.
+motion_history_poll_ms="$(jq -r '.motion_history_poll_ms // empty' "$OPTS")"
+[ -n "$motion_history_poll_ms" ] && export EUFY_MOTION_HISTORY_POLL_MS="$motion_history_poll_ms"
 export STREAM_IDLE_MS="$(jq -r '.stream_idle_ms // 300000' "$OPTS")"
 export RTSP_IDLE_OFF_MS="$(jq -r '.rtsp_idle_off_ms // 300000' "$OPTS")"
 # Optional: battery stream budget. Unset keeps the SDK default, so only pass it when the user sets one.
@@ -29,6 +41,8 @@ transcode="$(jq -r '.transcode_h264 // empty' "$OPTS")"
 [ -n "$transcode" ] && export TRANSCODE_H264="$transcode"
 transcode_width="$(jq -r '.transcode_width // empty' "$OPTS")"
 [ -n "$transcode_width" ] && export TRANSCODE_WIDTH="$transcode_width"
+transcode_maxrate="$(jq -r '.transcode_maxrate_kbps // empty' "$OPTS")"
+[ -n "$transcode_maxrate" ] && export TRANSCODE_MAXRATE_KBPS="$transcode_maxrate"
 # Optional: cameras served as video only (no audio source in go2rtc). Unset keeps audio for every camera.
 no_audio="$(jq -r '.no_audio // empty' "$OPTS")"
 [ -n "$no_audio" ] && export NO_AUDIO="$no_audio"
@@ -45,12 +59,12 @@ clip_ms="$(jq -r '.clip_settle_ms // empty' "$OPTS")"
 # Feature toggle: speculative P2P prewarm on high-intent events (off by default).
 [ "$(jq -r '.prewarm // false' "$OPTS")" = "true" ] && export BRIDGE_PREWARM=1
 # Per-event log line is on by default in the bridge; only override when the user turns it off.
-[ "$(jq -r '.event_log // true' "$OPTS")" = "false" ] && export BRIDGE_EVENT_LOG=0
+[ "$(jq -r '.event_log' "$OPTS")" = "false" ] && export BRIDGE_EVENT_LOG=0
 [ "$(jq -r '.debug // false' "$OPTS")" = "true" ] && export BRIDGE_DEBUG=1
 [ "$(jq -r '.debug_p2p // false' "$OPTS")" = "true" ] && export BRIDGE_DEBUG_P2P=1
 # Bundled go2rtc is on by default; only pass the override when the user turns it off.
-[ "$(jq -r '.go2rtc_enable // true' "$OPTS")" = "false" ] && export GO2RTC_ENABLE=0
-[ "$(jq -r '.local_event_refresh // true' "$OPTS")" = "false" ] && export EUFY_LOCAL_EVENT_REFRESH=0
+[ "$(jq -r '.go2rtc_enable' "$OPTS")" = "false" ] && export GO2RTC_ENABLE=0
+[ "$(jq -r '.local_event_refresh' "$OPTS")" = "false" ] && export EUFY_LOCAL_EVENT_REFRESH=0
 # Optional: the vault password that decodes a v8 "Last event" image. Unset leaves those images undecoded.
 vault_password="$(jq -r '.vault_password // empty' "$OPTS")"
 [ -n "$vault_password" ] && export EUFY_VAULT_PASSWORD="$vault_password"

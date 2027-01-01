@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.12.0
+
+- Built on **bridge 0.11.0** (eufy-sdk **0.9.0**). Highlights:
+  - **Live view and sound:** cameras whose sound the bridge misread, such as the E340 and E30, have live audio now (mega-yfue/eufy-sdk#945). Lost sound no longer makes the rest play too early (mega-yfue/ha-eufy-sdk-bridge#382), and a camera converted with `transcode_h264` shows its picture in step with its sound (mega-yfue/ha-eufy-sdk-bridge#376).
+  - **Wired doorbells without a battery**, such as the T8202 and T8203, no longer stop their live view after about 5 minutes (mega-yfue/ha-eufy-sdk-bridge#324).
+  - **NVR S4 (T8N00):** several cameras, and both lenses of a dual-lens camera, can be watched at the same time. An attached camera with several lenses also gets a view with all of them in one picture. Thanks @fubo08 and @kitos9112.
+  - **Recordings:** H.265 clips play on Apple devices, earlier days download from a HomeBase 3 with a drive, and a recorder stream `<serial>_live` starts on the camera's own picture (mega-yfue/ha-eufy-sdk-bridge#366, mega-yfue/ha-eufy-sdk-bridge#367, mega-yfue/ha-eufy-sdk-bridge#384, mega-yfue/ha-eufy-sdk-bridge#330).
+  - **Talkback** works on more doorbells, such as the T8214 and T8215 (mega-yfue/ha-eufy-sdk-bridge#322, thanks @Khaled-rmadi).
+  - **Events:** a camera's security alert arrives as motion, person, vehicle or animal (mega-yfue/eufy-sdk#1005), a doorbell that recognises faces itself names the visitor (mega-yfue/ha-eufy-sdk-bridge#363), and a smart lock's alarm is passed on (mega-yfue/ha-eufy-sdk-bridge#374).
+  - **Locks:** a classic Wi-Fi lock, such as the T8520, shows its new state after a lock or unlock (mega-yfue/eufy-sdk#912).
+  - **A HomeBase that stops answering** no longer ends the bridge (mega-yfue/ha-eufy-sdk-bridge#372).
+- New options, all off or unchanged by default:
+  - **`legacy_push`** / **`legacy_push_code`**: for when push is connected but no event ever arrives. The bridge also registers with eufy's older push service.
+  - **`motion_history_poll_ms`**: reads T8910 motion from the HomeBase 3's own history, for sensors whose notifications are off (thanks @milanpeterka1-oss).
+  - **`transcode_maxrate_kbps`**: the bitrate cap of a converted camera.
+  - **`nvr_person_history`**: lets Home Assistant read the people an NVR S4 recognised (thanks @fubo08).
+- `event_log`, `go2rtc_enable` and `local_event_refresh` can be turned off again (#115).
+- **Changed with eufy-sdk 0.9.0:** a setting that an MQTT device (such as a smart lock) or eufy's Tuya cloud refuses now shows an error in Home Assistant, instead of looking as if it worked.
+- Pair with **integration 0.10.0**.
+
 ## 0.11.0
 
 - Built on **bridge 0.10.0** (eufy-sdk **0.8.0**). Highlights:
