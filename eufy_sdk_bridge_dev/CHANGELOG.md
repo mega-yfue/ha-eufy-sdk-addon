@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0-dev.2
+
+Rebuild from the current bridge `:dev`, on eufy-sdk `0.10.0-beta.0` (the same code as `0.9.0`). New since 0.12.0-dev.1:
+
+- **"Last event" no longer shows an old picture after a camera left its HomeBase:** a camera that now works on its own no longer gets the pictures its former HomeBase still holds (mega-yfue/ha-eufy-sdk-bridge#390, for mega-yfue/ha-eufy-sdk-bridge#383).
+- With `debug` on, the log shows the messages a camera sends when its own siren sounds. This is for finding out why the Alarm sensor of a standalone camera stays off; it doesn't change the sensor yet (mega-yfue/ha-eufy-sdk-bridge#392, for mega-yfue/ha-eufy-sdk-bridge#385). With `debug_p2p` on too, other messages are listed by number and size.
+- The `ws` library is updated to 8.23.4 (mega-yfue/ha-eufy-sdk-bridge#391).
+
 ## 0.12.0-dev.1
 
 Rebuild from the current bridge `:dev`, released alongside stable 0.12.0 (bridge 0.11.0, eufy-sdk 0.9.0). The options `legacy_push`, `legacy_push_code`, `motion_history_poll_ms`, `transcode_maxrate_kbps` and `nvr_person_history` are now in the stable add-on too. New since 0.11.0-dev.9:
