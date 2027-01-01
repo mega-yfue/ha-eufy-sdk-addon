@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.11.0-dev.9
+
+Rebuild from the current bridge `:dev` on eufy-sdk `0.9.0-beta.57`. New since 0.11.0-dev.8:
+
+- **Sound stays with the picture when some of it gets lost:** lost sound is now sent as silence. Before, everything after it played too early, a bit more each time (mega-yfue/ha-eufy-sdk-bridge#382, for mega-yfue/ha-eufy-sdk-bridge#307). When a stream ends, the log says how much was lost.
+- **Recordings from `<serial>_live` no longer start with a few seconds of black** (mega-yfue/ha-eufy-sdk-bridge#380 and mega-yfue/ha-eufy-sdk-bridge#381, for #85).
+- `legacy_push` is now a normal option, called "Older push service (optional)", for when push is connected but no event ever arrives (#132 and mega-yfue/ha-eufy-sdk-bridge#379). It works as before and stays off by default.
+- Wired doorbells without a battery, such as the T8202 and T8203, no longer get the battery limits on live view (mega-yfue/eufy-sdk#1008).
+- A device value that changes in the first minutes after the start is no longer missed (mega-yfue/eufy-sdk#1018).
+- A garage door or sensor notification no longer shows up as a contact change or a low battery that never happened (mega-yfue/eufy-sdk#1014).
+- With `device_id` set, an older saved login is kept after an update, instead of signing in again (mega-yfue/eufy-sdk#1016).
+
 ## 0.11.0-dev.8
 
 Rebuild from the current bridge `:dev` on eufy-sdk `0.9.0-beta.49`. New since 0.11.0-dev.7:
