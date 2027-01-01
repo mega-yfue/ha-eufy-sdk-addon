@@ -44,6 +44,8 @@ clip_ms="$(jq -r '.clip_settle_ms // empty' "$OPTS")"
 [ -n "$clip_ms" ] && export CLIP_SETTLE_MS="$clip_ms"
 # Feature toggle: speculative P2P prewarm on high-intent events (off by default).
 [ "$(jq -r '.prewarm // false' "$OPTS")" = "true" ] && export BRIDGE_PREWARM=1
+# Home Assistant shows the add-on log without times, so the bridge puts the local time on its own lines.
+export LOG_TIMESTAMPS=1
 # Per-event log line is on by default in the bridge; only override when the user turns it off.
 [ "$(jq -r '.event_log' "$OPTS")" = "false" ] && export BRIDGE_EVENT_LOG=0
 [ "$(jq -r '.debug // false' "$OPTS")" = "true" ] && export BRIDGE_DEBUG=1
