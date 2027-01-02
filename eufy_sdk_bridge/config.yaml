@@ -1,6 +1,6 @@
 # https://developers.home-assistant.io/docs/add-ons/configuration#add-on-configuration
 name: eufy-sdk bridge
-version: "0.11.0"
+version: "0.12.0"
 slug: eufy_sdk_bridge
 description: Runs the ha-eufy-sdk bridge (WS control + HTTP video + go2rtc) for the eufy-sdk HACS integration.
 url: "https://github.com/mega-yfue/ha-eufy-sdk-addon/tree/main/eufy_sdk_bridge"
@@ -47,6 +47,7 @@ options:
   debug_p2p: false
   go2rtc_enable: true
   local_event_refresh: true
+  nvr_person_history: false
   # ── Anker Solix (optional; a SEPARATE Anker account from eufy) ──────────────────────────────────
   # Leave email + password empty to keep Solix OFF. Fill BOTH to add the Solarbank / smart-meter
   # entities. The rest mirror the bridge defaults, so leaving them is a no-op.
@@ -60,8 +61,14 @@ schema:
   email: str
   password: password
   country: str
+  # For push that connects but stays silent: also sign in to eufy's older service and register for push there.
+  # The code is the one eufy emails for that sign-in.
+  legacy_push: "bool?"
+  legacy_push_code: "match(^([0-9]{4,8})?$)?"
   # How often the bridge re-reads device state from the cloud (ms); 0 disables polling.
   poll_ms: int(0,)
+  # Optional HomeBase 3 T8910 motion history polling (ms). Empty disables it.
+  motion_history_poll_ms: "int(30000,2147483647)?"
   # Auto-off a camera's live P2P feed after this long with no detection (ms); 0 disables. Saves battery.
   stream_idle_ms: int(0,)
   # Turn a BATTERY camera's native rtspStream OFF after this long idle (ms); 0 disables. Wired untouched.
@@ -76,6 +83,8 @@ schema:
   transcode_h264: "str?"
   # Width a converted camera is scaled to (height follows). Empty = bridge default (1280); 0 keeps its size.
   transcode_width: "int(0,)?"
+  # Bitrate cap of a converted camera, kbit/s (buffer two thirds of it). Empty = bridge default (1500).
+  transcode_maxrate_kbps: "int(1,)?"
   # Cameras served as video only, by serial, comma-separated: for a camera whose sound the bridge cannot
   # serve (it sends aac-eld or g711a, or its microphone is off), which otherwise delays every live view ~5 s.
   no_audio: "str?"
@@ -105,6 +114,8 @@ schema:
   # camera with no readable local storage (e.g. a standalone mains Floodlight, no HomeBase): those
   # queries return nothing yet hammer the camera with ~26 P2P requests per detection. See bridge #139.
   local_event_refresh: bool
+  # Allow clients to query T8N00 person recordings and recognized names. Off unless turned on.
+  nvr_person_history: "bool?"
   # The Local Advanced Encryption (vault) password from the eufy app. Only for a HomeBase whose "Last
   # event" image is v8-encrypted (log: starts "v8_eufysecurity:"); empty leaves those images undecoded.
   vault_password: "password?"

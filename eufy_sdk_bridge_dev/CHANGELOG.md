@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.12.0-dev.3
+
+Rebuild from the current bridge `:dev` on eufy-sdk `0.10.0-beta.3`. New since 0.12.0-dev.2:
+
+- **"Last event" pictures from some WebRTC devices can be read:** the picture key was wrong for devices with a longer connection ID, such as cameras on an NVR S4 (T8N00) and possibly a standalone C30 (T8224). This still needs testing on real devices (mega-yfue/eufy-sdk#1043, for mega-yfue/eufy-sdk#611 and mega-yfue/ha-eufy-sdk-bridge#383).
+- **The bridge's log lines start with the local time** (#137).
+- A station set to Schedule or Geofencing also reports the mode that applies right now (mega-yfue/eufy-sdk#1040).
+- HomeBase 2: recordings whose name starts with `h264_` or `h265_` are no longer left out or refused. The day list needs a later eufy-sdk to show them for some cameras (mega-yfue/ha-eufy-sdk-bridge#400).
+- A face the station stores as `stranger_<number>` counts as an unknown person (mega-yfue/ha-eufy-sdk-bridge#395).
+- The log warns when `BRIDGE_HOST` is set to an address the live view can't use (mega-yfue/ha-eufy-sdk-bridge#394).
+- With `debug` on, the log shows whether a HomeBase reports a camera's power setting, with the camera's model (mega-yfue/ha-eufy-sdk-bridge#393 and mega-yfue/ha-eufy-sdk-bridge#396).
+
+## 0.12.0-dev.2
+
+Rebuild from the current bridge `:dev`, on eufy-sdk `0.10.0-beta.0` (the same code as `0.9.0`). New since 0.12.0-dev.1:
+
+- **"Last event" no longer shows an old picture after a camera left its HomeBase:** a camera that now works on its own no longer gets the pictures its former HomeBase still holds (mega-yfue/ha-eufy-sdk-bridge#390, for mega-yfue/ha-eufy-sdk-bridge#383).
+- With `debug` on, the log shows the messages a camera sends when its own siren sounds. This is for finding out why the Alarm sensor of a standalone camera stays off; it doesn't change the sensor yet (mega-yfue/ha-eufy-sdk-bridge#392, for mega-yfue/ha-eufy-sdk-bridge#385). With `debug_p2p` on too, other messages are listed by number and size.
+- The `ws` library is updated to 8.23.4 (mega-yfue/ha-eufy-sdk-bridge#391).
+
+## 0.12.0-dev.1
+
+Rebuild from the current bridge `:dev`, released alongside stable 0.12.0 (bridge 0.11.0, eufy-sdk 0.9.0). The options `legacy_push`, `legacy_push_code`, `motion_history_poll_ms`, `transcode_maxrate_kbps` and `nvr_person_history` are now in the stable add-on too. New since 0.11.0-dev.9:
+
+- A camera's security alert arrives as motion, person, vehicle or animal (mega-yfue/eufy-sdk#1005), and a classic Wi-Fi lock shows its new state after a lock or unlock (mega-yfue/eufy-sdk#912).
+- A detection switch keeps its new value after you change it (mega-yfue/eufy-sdk#1028).
+- HomeBase 3: clips from before a camera changed its channel download (mega-yfue/eufy-sdk#996), and so does an older clip whose day wasn't listed since the restart (mega-yfue/ha-eufy-sdk-bridge#384).
+- NVR S4 (T8N00): both lenses of a camera can be watched at the same time (mega-yfue/eufy-sdk#1012), and a camera with several lenses has a view with all of them in one picture (mega-yfue/ha-eufy-sdk-bridge#375). Thanks @fubo08.
+- An entry sensor that reports its battery level shows it (mega-yfue/eufy-sdk#1029).
+
 ## 0.11.0-dev.9
 
 Rebuild from the current bridge `:dev` on eufy-sdk `0.9.0-beta.57`. New since 0.11.0-dev.8:
