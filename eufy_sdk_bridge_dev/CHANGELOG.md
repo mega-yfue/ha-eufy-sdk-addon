@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.12.0-dev.3
+
+Rebuild from the current bridge `:dev` on eufy-sdk `0.10.0-beta.3`. New since 0.12.0-dev.2:
+
+- **"Last event" pictures from some WebRTC devices can be read:** the picture key was wrong for devices with a longer connection ID, such as cameras on an NVR S4 (T8N00) and possibly a standalone C30 (T8224). This still needs testing on real devices (mega-yfue/eufy-sdk#1043, for mega-yfue/eufy-sdk#611 and mega-yfue/ha-eufy-sdk-bridge#383).
+- **The bridge's log lines start with the local time** (#137).
+- A station set to Schedule or Geofencing also reports the mode that applies right now (mega-yfue/eufy-sdk#1040).
+- HomeBase 2: recordings whose name starts with `h264_` or `h265_` are no longer left out or refused. The day list needs a later eufy-sdk to show them for some cameras (mega-yfue/ha-eufy-sdk-bridge#400).
+- A face the station stores as `stranger_<number>` counts as an unknown person (mega-yfue/ha-eufy-sdk-bridge#395).
+- The log warns when `BRIDGE_HOST` is set to an address the live view can't use (mega-yfue/ha-eufy-sdk-bridge#394).
+- With `debug` on, the log shows whether a HomeBase reports a camera's power setting, with the camera's model (mega-yfue/ha-eufy-sdk-bridge#393 and mega-yfue/ha-eufy-sdk-bridge#396).
+
 ## 0.12.0-dev.2
 
 Rebuild from the current bridge `:dev`, on eufy-sdk `0.10.0-beta.0` (the same code as `0.9.0`). New since 0.12.0-dev.1:
