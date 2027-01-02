@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.12.0-dev.4
+
+Rebuild from the current bridge `:dev` on eufy-sdk `0.10.0-beta.8`. New since 0.12.0-dev.3:
+
+- **The RTSP URL comes back after a restart:** when a mains-powered camera's RTSP stream is already on, the bridge asks the camera for its URL at startup. If several cameras on one HomeBase have RTSP on, it leaves them alone, because a HomeBase publishes only one at a time (mega-yfue/ha-eufy-sdk-bridge#407, for mega-yfue/ha-eufy-sdk-bridge#401).
+- **Devices shared with your account work in more cases:** the SDK compared the wrong one of an account's two user IDs, so some members weren't recognized. Live view or arming could then be refused. Live view is confirmed on a shared T8170; arming still needs testing (mega-yfue/eufy-sdk#1042, for mega-yfue/ha-eufy-sdk-bridge#325).
+- **A camera's own connection closes 10 seconds after its last viewer leaves**, instead of staying open until the camera ends it. The next live view connects again. This still needs testing on cameras that use WebRTC (mega-yfue/ha-eufy-sdk-bridge#405, for mega-yfue/ha-eufy-sdk-bridge#398). Thanks @penguin22nj.
+- A video lock that can detect people has its person sensor (mega-yfue/eufy-sdk#1053).
+- With `debug` on, the log shows whether a HomeBase reports a doorbell's chimes (mega-yfue/ha-eufy-sdk-bridge#404, for mega-yfue/eufy-sdk#1034).
+- With `debug` on, the log shows how the recording a push names is written, without the name itself (mega-yfue/ha-eufy-sdk-bridge#408, for mega-yfue/ha-eufy-sdk-bridge#403).
+- `/healthz` shows the eufy-sdk version in use (mega-yfue/ha-eufy-sdk-bridge#406).
+
 ## 0.12.0-dev.3
 
 Rebuild from the current bridge `:dev` on eufy-sdk `0.10.0-beta.3`. New since 0.12.0-dev.2:
